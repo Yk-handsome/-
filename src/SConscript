@@ -1,0 +1,40 @@
+import os
+from building import *
+
+# Get current directory
+cwd = GetCurrentDir()
+
+# Add source code files
+src = Glob('*.cpp')
+src += Glob('config/*.cpp')
+src += Glob('drivers/**/*.cpp')       # 递归匹配所有子文件夹
+src += Glob('eez_ui/**/*.cpp')        # 递归匹配eez_code子文件夹
+src += Glob('eez_ui/**/*.c')        # 递归匹配eez_code子文件夹
+src += Glob('eez_ui/eez_code/images/*.c')
+src += Glob('eez_ui/eez_code/fonts/*.c')
+src += Glob('modules/*.cpp')
+src += Glob('tasks/*.cpp')
+
+# Add include path for header files
+inc = [
+    cwd,
+    'config/',
+    'drivers/',
+    'drivers/display_drivers/',
+    'drivers/peripheral_drivers/',
+    'drivers/sensor_drivers/',
+    'drivers/sf32_gpio/',
+    'eez_ui/',
+    'eez_ui/eez_code/',
+    'eez_ui/eez_code/fonts/',
+    'eez_ui/eez_code/images/',
+    'modules/',
+    'tasks/',
+]
+
+# Define build group with custom flags to suppress warnings
+# Add -Wno-null-dereference to ignore null pointer dereference warnings
+#!!!!LIBS=['stdc++']明确要求链接器链接 libstdc++.a（ARM GCC 的 C++ 标准库）
+group = DefineGroup('Applications', src, depend = ['PKG_USING_LITTLEVGL2RTT'], CPPPATH = inc, LIBS=['stdc++'])
+
+Return('group')
