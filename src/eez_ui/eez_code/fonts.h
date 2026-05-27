@@ -7,26 +7,6 @@
 extern "C" {
 #endif
 
-extern const lv_font_t ui_font_sfmid30;
-extern const lv_font_t ui_font_sfmid12;
-extern const lv_font_t ui_font_sfmid50;
-extern const lv_font_t ui_font_sfmid20;
-extern const lv_font_t ui_font_sfbold12;
-extern const lv_font_t ui_font_sfmid24;
-extern const lv_font_t ui_font_sfmid25;
-extern const lv_font_t ui_font_sfmid35;
-extern const lv_font_t ui_font_sfmid42;
-extern const lv_font_t ui_font_sfmid70;
-extern const lv_font_t ui_font_sfmid28;
-extern const lv_font_t ui_font_sfmid64;
-extern const lv_font_t ui_font_sdmid40;
-extern const lv_font_t ui_font_sdmid45;
-extern const lv_font_t ui_font_sfdmid22;
-extern const lv_font_t ui_font_sdmid15;
-extern const lv_font_t ui_font_sfmid32;
-extern const lv_font_t ui_font_sfmid15;
-extern const lv_font_t ui_font_sfmid18;
-
 #ifndef EXT_FONT_DESC_T
 #define EXT_FONT_DESC_T
 typedef struct _ext_font_desc_t {

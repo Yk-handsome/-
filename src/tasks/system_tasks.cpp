@@ -5,6 +5,23 @@
 #include "config/pins.h"
 #include "rtthread.h"
 #include "drivers/pin.h"
+#include "../eez_ui/eez_code/images.h"
+#include "../eez_ui/eez_code/screens.h"
+
+static const lv_img_dsc_t *g_back_key_images[] = {
+    &img_58,
+    &img_59,
+    &img_60,
+    &img_61,
+    &img_62,
+    &img_63,
+    &img_64,
+    &img_65,
+    &img_66,
+    &img_67,
+};
+
+static uint8_t g_back_key_image_index = 1; // create_screen_qqq() starts with img_59
 
 // 按键检测任务
 // 外部声明的全局变量
@@ -179,4 +196,93 @@ void notify_user_activity(void)
 {
     uint8_t signal = 1;
     rt_mq_send(activity_queue, &signal, sizeof(uint8_t));
+}
+
+
+static void handle_back_key(void)
+{
+  back_key_flag = 0;
+
+  lv_obj_t *image_obj = lv_obj_get_child(objects.qqq, 0);
+  if (image_obj == NULL)
+  {
+    rt_kprintf("BACK image switch failed: image object not found\n");
+    return;
+  }
+
+  g_back_key_image_index++;
+  if (g_back_key_image_index >= (sizeof(g_back_key_images) / sizeof(g_back_key_images[0])))
+  {
+    g_back_key_image_index = 0;
+  }
+
+  lv_img_set_src(image_obj, g_back_key_images[g_back_key_image_index]);
+}
+
+void ui_button_handler_task(void *parameter)
+{
+  while (1)
+  {
+    // 检测休眠标志
+    if(enter_hibernate_flag == 1)
+    {
+      enter_hibernate_flag = 0;  // 清除标志
+      rt_kprintf("进入[休眠]模式...\n");
+      rt_thread_mdelay(20);
+      enter_hibernate_mode();  
+    }
+
+
+    // 获取LVGL互斥锁来保护UI操作
+    if (LVGL_LOCK() == RT_EOK)
+    {
+      // 处理返回键
+      if (back_key_flag == 1)
+      {
+        // notify_user_activity();  // 唤醒屏幕
+        handle_back_key();
+      }
+
+      // 处理返回键双击
+      if (back_double_click_flag == 1)
+      {
+        // notify_user_activity();  // 唤醒屏幕
+        back_double_click_flag = 0;
+      }
+
+      // 处理encoder短按
+      if (encoderKeyFlag == 1)
+      {
+        // notify_user_activity();  // 唤醒屏幕
+        encoderKeyFlag = 0;
+      }
+
+      // 处理encoder中等长按（500ms）
+      if (encoderMediumPressFlag == 1)
+      {
+        // notify_user_activity();  // 唤醒屏幕
+        encoderMediumPressFlag = 0;
+        // rt_kprintf("ENCODER Medium Press Detected\n");
+      }
+
+      // 处理encoder长按（1200ms）
+      if (encoderLongPressFlag == 1)
+      {
+        // notify_user_activity();  // 唤醒屏幕
+        encoderLongPressFlag = 0;
+      }
+
+      // 处理encoder双击
+      if(encoder_double_click_flag==1)
+      {
+        // notify_user_activity();  // 唤醒屏幕
+        encoder_double_click_flag = 0;
+        // rt_kprintf("BACK Double Click Detected\n");
+      }
+      
+      // 释放LVGL互斥锁
+      LVGL_UNLOCK();
+    }
+    rt_thread_mdelay(UI_BUTTON_HANDLER_TASK_DELAY_MS);
+  }
 }

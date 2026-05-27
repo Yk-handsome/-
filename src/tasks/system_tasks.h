@@ -28,6 +28,7 @@ extern "C" {
 // 系统任务函数声明
 void key_detection(void *pvParameters);
 void notify_user_activity(void);      // 通知用户活动
+void ui_button_handler_task(void *parameter);
 
 // 休眠模式相关
 void enter_hibernate_mode(void);

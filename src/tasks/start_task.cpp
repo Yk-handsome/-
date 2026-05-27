@@ -61,6 +61,7 @@ void create_all_tasks(void)
 
     CREATE_TASK_WITH_HANDLE(key_detection, keyTaskConfig, keyDetectionTaskHandle);
     // 创建按键检测任务
+    CREATE_TASK_WITH_HANDLE(ui_button_handler_task, uiButtonHandlerTaskConfig, uiButtonHandlerTaskHandle);
 }
 
 
