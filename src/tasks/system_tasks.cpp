@@ -8,6 +8,11 @@
 #include "../eez_ui/eez_code/images.h"
 #include "../eez_ui/eez_code/screens.h"
 
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+typedef unsigned long long u64;
+
 static const lv_img_dsc_t *g_back_key_images[] = {
     &img_58,
     &img_59,
@@ -203,10 +208,10 @@ static void handle_back_key(void)
 {
   back_key_flag = 0;
 
-  lv_obj_t *image_obj = lv_obj_get_child(objects.qqq, 0);
+  lv_obj_t *image_obj = objects.paper;
   if (image_obj == NULL)
   {
-    rt_kprintf("BACK image switch failed: image object not found\n");
+    rt_kprintf("BACK image switch failed: paper object not ready\n");
     return;
   }
 
@@ -223,16 +228,6 @@ void ui_button_handler_task(void *parameter)
 {
   while (1)
   {
-    // 检测休眠标志
-    if(enter_hibernate_flag == 1)
-    {
-      enter_hibernate_flag = 0;  // 清除标志
-      rt_kprintf("进入[休眠]模式...\n");
-      rt_thread_mdelay(20);
-      enter_hibernate_mode();  
-    }
-
-
     // 获取LVGL互斥锁来保护UI操作
     if (LVGL_LOCK() == RT_EOK)
     {

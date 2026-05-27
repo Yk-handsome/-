@@ -72,7 +72,6 @@ void init_ui_and_input(void)
     
     // // UI初始化
     ui_init();
-    lv_indev_set_group(encoder_indev, groups.default_group);
     rt_kprintf("UI and input devices initialized\n");
 }
 

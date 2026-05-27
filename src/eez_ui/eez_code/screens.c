@@ -13,7 +13,7 @@
 objects_t objects;
 
 static const char *screen_names[] = { "qqq" };
-static const char *object_names[] = { "qqq" };
+static const char *object_names[] = { "qqq", "paper" };
 
 //
 // Event handlers
@@ -36,7 +36,9 @@ void create_screen_qqq() {
     {
         lv_obj_t *parent_obj = obj;
         {
+            // paper
             lv_obj_t *obj = lv_img_create(parent_obj);
+            objects.paper = obj;
             lv_obj_set_pos(obj, 0, 0);
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             lv_img_set_src(obj, &img_59);
@@ -49,6 +51,7 @@ void create_screen_qqq() {
 void delete_screen_qqq() {
     lv_obj_del(objects.qqq);
     objects.qqq = 0;
+    objects.paper = 0;
     deletePageFlowState(0);
 }
 

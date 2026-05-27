@@ -17,6 +17,7 @@ enum ScreensEnum {
 
 typedef struct _objects_t {
     lv_obj_t *qqq;
+    lv_obj_t *paper;
 } objects_t;
 
 extern objects_t objects;

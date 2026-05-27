@@ -181,6 +181,7 @@
               },
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "paper",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "content",
