@@ -59,6 +59,7 @@ void create_all_tasks(void)
     // 创建LVGL任务
     CREATE_TASK_WITH_HANDLE(LvglTask, lvglTaskConfig, lvglTaskHandle);
 
+    CREATE_TASK_WITH_HANDLE(key_detection, keyTaskConfig, keyDetectionTaskHandle);
     // 创建按键检测任务
 }
 
