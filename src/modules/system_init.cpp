@@ -30,20 +30,16 @@ void init_gpio_and_hardware(void)
     HAL_PIN_Set(PAD_PA00 + PWR_LED, pin_function(GPIO_A0 + PWR_LED), PIN_PULLDOWN, 1);
 
     //开启电源
-    HAL_PIN_Set(PAD_PA00 + Periph3V3_CTRL, pin_function(GPIO_A0 + Periph3V3_CTRL), PIN_PULLUP, 1);
-    HAL_PIN_Set(PAD_PA00 + JBD_PWR_CTRL, pin_function(GPIO_A0 + JBD_PWR_CTRL), PIN_PULLUP, 1);
-    rt_pin_mode(Periph3V3_CTRL, PIN_MODE_OUTPUT);
-    rt_pin_mode(JBD_PWR_CTRL, PIN_MODE_OUTPUT);
-    rt_pin_write(Periph3V3_CTRL, PIN_HIGH);
-    rt_pin_write(JBD_PWR_CTRL, PIN_HIGH);
+    HAL_PIN_Set(PAD_PA00 + 29, pin_function(GPIO_A0 + 29), PIN_PULLUP, 1);
+    HAL_PIN_Set(PAD_PA00 + 30, pin_function(GPIO_A0 + 30), PIN_PULLUP, 1);
+    HAL_PIN_Set(PAD_PA00 + 31, pin_function(GPIO_A0 + 31), PIN_PULLUP, 1);
+    rt_pin_mode(29, PIN_MODE_OUTPUT);
+    rt_pin_mode(30, PIN_MODE_OUTPUT);
+    rt_pin_mode(31, PIN_MODE_OUTPUT);
+    rt_pin_write(29, PIN_HIGH);
+    rt_pin_write(30, PIN_HIGH);
+    rt_pin_write(31, PIN_HIGH);
 
-    //设置按键（下拉模式）
-    HAL_PIN_Set(PAD_PA00 + ENCODER_PIN, pin_function(GPIO_A0 + ENCODER_PIN), PIN_PULLDOWN, 1);
-    rt_pin_mode(ENCODER_PIN, PIN_MODE_INPUT);
-    HAL_PIN_Set(PAD_PA00 + BACK_PIN, pin_function(GPIO_A0 + BACK_PIN), PIN_NOPULL, 1);
-    rt_pin_mode(BACK_PIN,PIN_MODE_INPUT);
-
-    rt_thread_mdelay(50);
     rt_kprintf("System initializing...\n");
 }
 

@@ -59,9 +59,6 @@ void create_all_tasks(void)
     // 创建LVGL任务
     CREATE_TASK_WITH_HANDLE(LvglTask, lvglTaskConfig, lvglTaskHandle);
 
-    // 创建MT3511读取任务
-    CREATE_TASK_WITH_HANDLE(MT3511_Read_Task, mt3511TaskConfig, mt3511TaskHandle);
-
     // 创建按键检测任务
 }
 
