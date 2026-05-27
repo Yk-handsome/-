@@ -8,12 +8,10 @@ cwd = GetCurrentDir()
 src = Glob('*.cpp')
 src += Glob('config/*.cpp')
 src += Glob('drivers/**/*.cpp')       # 递归匹配所有子文件夹
-src += Glob('eez_ui/**/*.cpp')        # 递归匹配eez_code子文件夹
-src += Glob('eez_ui/**/*.c')        # 递归匹配eez_code子文件夹
-src += Glob('eez_ui/eez_code/images/*.c')
-src += Glob('eez_ui/eez_code/fonts/*.c')
 src += Glob('modules/*.cpp')
 src += Glob('tasks/*.cpp')
+src += Glob('ui/*.cpp')
+src += Glob('ui/img/*.c')
 
 # Add include path for header files
 inc = [
@@ -24,12 +22,10 @@ inc = [
     'drivers/peripheral_drivers/',
     'drivers/sensor_drivers/',
     'drivers/sf32_gpio/',
-    'eez_ui/',
-    'eez_ui/eez_code/',
-    'eez_ui/eez_code/fonts/',
-    'eez_ui/eez_code/images/',
     'modules/',
     'tasks/',
+    'ui/',
+    'ui/img/',
 ]
 
 # Define build group with custom flags to suppress warnings

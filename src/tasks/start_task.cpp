@@ -4,7 +4,6 @@
 #include "sensor_tasks.h"
 #include "system_tasks.h"
 #include "rtthread.h"
-#include "eez_ui/eez_code/ui.h"
 
 // forward declaration for optional debug task
 void serial_debug_task(void *pvParameters);
@@ -80,7 +79,6 @@ void LvglTask(void *parameter)
   {
     if (LVGL_LOCK() == RT_EOK)
     {
-      ui_tick();
       lv_task_handler();
       LVGL_UNLOCK();
     }

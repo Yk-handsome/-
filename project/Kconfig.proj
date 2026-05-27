@@ -1,5 +1,19 @@
 #APP specific configuration.
 config CUSTOM_MEM_MAP
-    bool 
+    bool
 	select custom_mem_map
-	default y    
+	default y
+
+config EXTRA_LCPU_IMG
+    bool "using extra lcpu imag"
+    default n
+
+config ENABLE_DFU
+    bool "enable dfu and add dfu sub-project"
+    default y
+
+config APP_ENABLE_SD_NAND_STORAGE
+    bool "enable sd nand divelog storage"
+    default y
+    select RT_USING_SPI_MSD
+    select RT_USING_DFS_ELMFAT

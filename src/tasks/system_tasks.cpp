@@ -5,28 +5,12 @@
 #include "config/pins.h"
 #include "rtthread.h"
 #include "drivers/pin.h"
-#include "../eez_ui/eez_code/images.h"
-#include "../eez_ui/eez_code/screens.h"
+#include "../ui/native_ui.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;
 typedef unsigned long long u64;
-
-static const lv_img_dsc_t *g_back_key_images[] = {
-    &img_58,
-    &img_59,
-    &img_60,
-    &img_61,
-    &img_62,
-    &img_63,
-    &img_64,
-    &img_65,
-    &img_66,
-    &img_67,
-};
-
-static uint8_t g_back_key_image_index = 1; // create_screen_qqq() starts with img_59
 
 // 按键检测任务
 // 外部声明的全局变量
@@ -207,21 +191,7 @@ void notify_user_activity(void)
 static void handle_back_key(void)
 {
   back_key_flag = 0;
-
-  lv_obj_t *image_obj = objects.paper;
-  if (image_obj == NULL)
-  {
-    rt_kprintf("BACK image switch failed: paper object not ready\n");
-    return;
-  }
-
-  g_back_key_image_index++;
-  if (g_back_key_image_index >= (sizeof(g_back_key_images) / sizeof(g_back_key_images[0])))
-  {
-    g_back_key_image_index = 0;
-  }
-
-  lv_img_set_src(image_obj, g_back_key_images[g_back_key_image_index]);
+  native_ui_next_image();
 }
 
 void ui_button_handler_task(void *parameter)

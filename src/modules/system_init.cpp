@@ -6,14 +6,12 @@
 #include "bf0_hal_i2c.h"
 #include "config/pins.h"
 #include "lvgl.h"
-#include <ui.h>
+#include "../ui/native_ui.h"
 extern "C"
 {
     #include <drivers/pin.h>
 }
 #include <rtthread.h>
-#include "eez_code/ui.h"
-#include "eez_code/screens.h"
 #include "lvgl.h"
 #include "littlevgl2rtt.h"
 #include "bf0_hal_lcdc.h"
@@ -71,7 +69,7 @@ void init_ui_and_input(void)
     encoder_indev = lv_indev_drv_register(&indev_drv);
     
     // // UI初始化
-    ui_init();
+    native_ui_init();
     rt_kprintf("UI and input devices initialized\n");
 }
 
@@ -82,7 +80,10 @@ void system_init(void)
     // 按依赖关系顺序进行初始化
     init_gpio_and_hardware();    // 1. 基础硬件初始化
     init_display_system();       // 2. 显示系统初始化
+    init_ui_and_input();
     
-    init_ui_and_input();         // 4. UI和输入设备初始化
+    init_display_system();
+    init_ui_and_input();
+
     rt_kprintf("=== System Initialization Completed ===\n");
 }
