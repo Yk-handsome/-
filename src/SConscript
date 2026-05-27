@@ -11,7 +11,7 @@ src += Glob('drivers/**/*.cpp')       # 递归匹配所有子文件夹
 src += Glob('modules/*.cpp')
 src += Glob('tasks/*.cpp')
 src += Glob('ui/*.cpp')
-src += Glob('ui/img/*.c')
+src += Glob('ui/ezip/output/*.c')
 
 # Add include path for header files
 inc = [
@@ -25,7 +25,7 @@ inc = [
     'modules/',
     'tasks/',
     'ui/',
-    'ui/img/',
+    'ui/ezip/output/',
 ]
 
 # Define build group with custom flags to suppress warnings
