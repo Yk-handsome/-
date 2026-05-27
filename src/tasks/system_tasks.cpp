@@ -196,16 +196,30 @@ static void handle_back_key(void)
 
 void ui_button_handler_task(void *parameter)
 {
+  rt_tick_t last_image_switch_tick = rt_tick_get();
+  rt_tick_t auto_switch_interval = rt_tick_from_millisecond(UI_IMAGE_AUTO_SWITCH_MS);
   while (1)
   {
     // 获取LVGL互斥锁来保护UI操作
     if (LVGL_LOCK() == RT_EOK)
     {
+#if UI_IMAGE_SWITCH_MODE == UI_IMAGE_SWITCH_MODE_AUTO
+      rt_tick_t current_tick = rt_tick_get();
+      if ((current_tick - last_image_switch_tick) >= auto_switch_interval)
+      {
+        native_ui_next_image();
+        last_image_switch_tick = current_tick;
+      }
+#endif
       // 处理返回键
       if (back_key_flag == 1)
       {
         // notify_user_activity();  // 唤醒屏幕
+#if UI_IMAGE_SWITCH_MODE == UI_IMAGE_SWITCH_MODE_MANUAL
         handle_back_key();
+#else
+        back_key_flag = 0;
+#endif
       }
 
       // 处理返回键双击

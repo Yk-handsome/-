@@ -28,6 +28,7 @@
 #define Periph3V3_CTRL 37
 #define JBD_PWR_CTRL 38
 #define PWR_LED 20
+#define JBD_RESET_EN 0 
 
 // #define ENCODER_PIN PAD_PA43
 // #define BACK_PIN PAD_PA44
